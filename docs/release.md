@@ -1,6 +1,6 @@
 # FrameClause 1.0.0rc6
 
-This is a source-only pre-release. The release candidate includes CLI and local MCP checks for shot rules, audio, rig/face telemetry, creative briefs, aligned pixel comparisons and local release gates. The runnable fixtures are synthetic. The README also includes a rendered case-study preview; its production files are not shipped. The supported user-facing logo is the single lowercase wordmark in the README.
+This is a source-only pre-release. The release candidate includes CLI and local MCP checks for shot rules, audio, rig/face telemetry, creative briefs, aligned pixel comparisons and local release gates. The runnable fixtures are synthetic. The README also includes a rendered case-study preview; its production files are not shipped. The README uses the FrameClause film-frame mascot and workflow symbols. The original lowercase wordmark remains a repository asset.
 
 Verified locally: Linux wheel install, FFmpeg fixture checks and the standard MCP smoke test. GitHub Actions is not configured in this repository. Run the documented test suite locally. Windows and macOS results are not yet verified. See [publication checklist](publication.md) and [license notices](../THIRD_PARTY_NOTICES.md).
 

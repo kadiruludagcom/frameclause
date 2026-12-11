@@ -1,24 +1,34 @@
 <p align="center">
-  <img src="docs/assets/frameclause-wordmark.png" width="740" alt="FrameClause">
+  <img src="docs/assets/mascot.webp" width="146" height="146" alt="FrameClause film karesi maskotu">
 </p>
 
-# FrameClause
+<h1 align="center">FrameClause</h1>
 
-**Videoyu teslim etmeden önce animasyon hatalarını yakala.**
-
-Bir karakter donup kalmış, araç raydan sapmış ya da ses kesilmiş olabilir. FrameClause, ajanın hazırladığı videoyu ve sahne verisini belirlediğin kurallara göre kontrol eder. Desteklenen Blender sahnesinde izin verilen düzeltmeleri uygular ve yeni bir MP4 çıkarır. Sahneyi tasarlayan yine senin ajanındır.
-
-![Örnek animasyonda soldaki turuncu karakter donuyor, düzeltmeden sonra sağdaki turuncu karakter hareket ediyor.](docs/assets/frozen-subject-demo.gif)
+<p align="center"><strong>Hatalı kareyi bul, sahneyi düzelt, yeni renderı kontrol et.</strong></p>
+<p align="center">Yapay zekâyla hazırlanan animasyonlar için yerel video denetimi ve Blender düzeltmeleri.</p>
+<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC6</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
 
 ## İstiklal, 2008: önce ve sonra
 
-**Sol: önce. Sağ: sonra.** Karşılaştırma 0,46. saniyede duruyor. Kesikli çizgi iki tarafta da aynı yerde; kırmızı üstlü yayanın sağa kaydığı net görünüyor. FrameClause rotayı sahnede 16 cm kaydırdı; yeni render aynı aralık kontrolünden geçti.
+**Sol önce, sağ sonra.** İki görüntü aynı anda duruyor. Kesikli çizgi sabit, kırmızı üstlü yaya ise ikinci renderda sağa kayıyor. FrameClause, iki yaya arasındaki mesafe kuralına uymak için rotayı sahnede 16 cm kaydırdı.
 
-![İstiklal Caddesi 3D canlandırmasında yaya rotasının önce ve sonra görünümü.](docs/assets/istiklal-2008-before-after.gif)
+![İstiklal Caddesi canlandırmasında kırmızı üstlü yayanın rota düzeltmesi.](docs/assets/istiklal-2008-before-after.gif)
 
-Bu, sahnenin iki gerçek renderından alınan bir kesit. [Ölçümün ayrıntıları](docs/istiklal-case-study.md).
+[Kadrajdaki fark nasıl ölçüldü?](docs/istiklal-case-study.md)
 
-Python 3.10+, FFmpeg ve FFprobe kuruluysa örneği repo klasöründe çalıştır:
+## Nasıl çalışır?
+
+<p align="center"><img src="docs/assets/workflow-icons.webp" width="432" alt="İncele, düzelt, karşılaştır ve doğrula"></p>
+
+| İncele | Düzelt | Karşılaştır | Doğrula |
+| :--- | :--- | :--- | :--- |
+| Hatanın hangi saniyede olduğunu bul. | Desteklenen düzeltmeyi Blender sahnesinin kopyasına uygula. | Yeni renderı aynı kurallarla test et. | Kanıtı sakla, ölçemediğini işaretle. |
+
+Video hareketi, metin, referans kare ve ses kontrol edilebilir. Sahne verisi varsa eklem açısı, nesne mesafesi ve rotalar da ölçülebilir. FrameClause sıfırdan film üretmez veya bir MP4’ten güvenilir iskelet çıkarmaz.
+
+## Hızlı deneme
+
+Python 3.10+, FFmpeg ve FFprobe kuruluysa repo klasöründe çalıştır:
 
 ```sh
 python -m pip install .
@@ -27,4 +37,6 @@ python examples/make_demo.py revised.mp4 --variant pass
 frameclause compare draft.mp4 revised.mp4 --contract examples/demo-contract.json --out revision --json
 ```
 
-Bu örnekte donan nesne işaretleniyor ve düzeltilmiş sürüm aynı kontrolden geçiyor. [İngilizce README](README.md) · [Ajan kurulumu](docs/agent-quickstart.md) · [Tekrarlanabilir testler](docs/verification-rc6.md) · [Blender üretim akışı](docs/produce.md)
+İlk videoda donan karakter, ikinci videoda aynı kuralı geçer. Sonuç `revision/compare.json` dosyasına yazılır. Linux’ta 109 test geçti; Windows ve macOS henüz doğrulanmadı.
+
+[Ajan kurulumu](docs/agent-quickstart.md) · [Blender ile yeniden render](docs/produce.md) · [Testleri tekrarla](docs/verification-rc6.md) · [Güvenlik](SECURITY.md)

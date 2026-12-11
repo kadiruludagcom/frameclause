@@ -1,69 +1,77 @@
 <p align="center">
-  <img src="docs/assets/frameclause-wordmark.png" width="740" alt="FrameClause">
+  <img src="docs/assets/mascot.webp" width="146" height="146" alt="FrameClause film-frame mascot">
 </p>
 
-# FrameClause
+<h1 align="center">FrameClause</h1>
 
-**Catch animation mistakes before the final export.**
+<p align="center"><strong>Find the bad frame. Fix the source. Check the next render.</strong></p>
+<p align="center">Local video checks and Blender repairs for AI-assisted animation.</p>
+<p align="center">
+  <a href="#quickstart">Quickstart</a> · <a href="#use-with-an-agent">Agent setup</a> ·
+  <a href="#what-we-tested">Test results</a> · <a href="README.tr.md">Türkçe</a>
+</p>
+<p align="center"><a href="docs/release.md">1.0 RC6</a> · <a href="LICENSE">MIT</a> · No API key required</p>
 
-FrameClause checks video, animation data and sound against rules you set. When the source is a supported Blender scene, it can apply bounded fixes and render a new MP4. Your agent creates the scene; FrameClause checks what actually came out.
+## Before and after: İstiklal, 2008
 
-[Quickstart](#quickstart) · [Results](#results) · [Use with an agent](#use-with-an-agent) · [Manual](docs/manual.md) · [Türkçe](README.tr.md)
+**Before on the left. After on the right.** Watch the pedestrian in the red shirt. The loop pauses at the same frame on both sides, and the dashed line stays fixed so you can see the 16 cm route adjustment.
 
-![Two synthetic clips. Left: the orange figure is frozen while other objects move. Right: the orange figure moves in the revised render.](docs/assets/frozen-subject-demo.gif)
+![Two matching animation frames of İstiklal Caddesi. The dashed guide stays fixed while the red-shirted pedestrian shifts to the right.](docs/assets/istiklal-2008-before-after.gif)
 
-The left render keeps moving everywhere except the subject that matters. FrameClause flags that subject’s region. The right render passes the same rule. [Reproduce both runs](docs/verification-rc6.md).
+FrameClause measured a clearance risk between two people in the scene data. It moved one route within the allowed sidewalk lane and checked the rerender. This was a spacing check, not proof that the original meshes intersected. [Full case study](docs/istiklal-case-study.md)
+
+## How it works
+
+<p align="center"><img src="docs/assets/workflow-icons.webp" width="432" alt="Inspect, repair, compare and verify"></p>
+
+| Inspect | Repair | Compare | Verify |
+| :--- | :--- | :--- | :--- |
+| Find the shot and time range that broke a rule. | Apply supported corrections to a new Blender scene. | Rerun the same rules against the new render. | Keep the evidence; flag anything you couldn’t measure. |
+
+Check motion, on-screen text, reference crops and audio. With renderer data, also check joint limits, object clearance and paths. [Full manual](docs/manual.md) · [World and audio rules](docs/world.md) · [Blender production guide](docs/produce.md)
 
 ## Quickstart
 
-From the repository root, with Python 3.10+, FFmpeg and FFprobe available:
+From the repository root, with Python 3.10+, FFmpeg and FFprobe on your PATH:
 
 ```sh
 python -m pip install .
 python examples/make_demo.py draft.mp4 --variant freeze
 python examples/make_demo.py revised.mp4 --variant pass
-
 frameclause check draft.mp4 --contract examples/demo-contract.json --out review --json
 frameclause compare draft.mp4 revised.mp4 --contract examples/demo-contract.json --out revision --json
 ```
 
-The first check exits **1 on purpose**. The comparison marks the frozen subject rule **fixed**. Open `review/report.html` for the marked frames or read `revision/compare.json` from an agent. Use fresh output directory names on each run.
+The draft check exits **1 on purpose**: one subject is frozen even though the rest of the shot moves. The next command marks that rule **fixed**. Open `review/report.html` for marked frames, or read `revision/compare.json` from your agent. Use new output folders on subsequent runs.
 
-## Real render: İstiklal, 2008
+<details>
+<summary>See the synthetic motion demo</summary>
 
-**Before: left. After: right.** The loop pauses at 0.46 s and circles the red-shirt pedestrian. The dashed line stays in the same screen position in both panels, making the 16 cm scene adjustment visible.
+![The orange figure stays frozen on the left and moves on the right while the blue figure moves in both.](docs/assets/frozen-subject-demo.gif)
 
-![İstiklal Caddesi 3D reconstruction. A close-up pauses on matching frames and uses a fixed guide to show the red-shirt pedestrian moved sideways.](docs/assets/istiklal-2008-before-after.gif)
-
-At 0.47 s, the pedestrians' motion bounds fell about 15 cm short of the scene's clearance rule. FrameClause shifted one route 16 cm within the allowed sidewalk lane and checked the revised movement. The new render passed the authored checks for the opening movement, tram alignment, the selected reference crop and audio. This was a spacing risk measured on the animation data, not a claim that the original meshes visibly collided. [What was measured](docs/istiklal-case-study.md)
-
-## Results
-
-These cases are reproducible fixtures, not a claim about every video or rig.
-
-| Fixture | What happened |
-| --- | --- |
-| Frozen subject | One subject froze while another kept moving. The draft failed; the revised render passed the same motion rule. |
-| Blender paths and hinges | The test cart moved 13 cm onto its path and the door’s 12° hinge error was corrected. Blender verified the edited scene before rendering. |
-| Soundtrack | The local WAV and encoded MP4 audio both passed the configured audio checks. |
-| Test suite | 109 tests passed on Linux. Windows and macOS are not yet verified. |
-
-[Commands and expected output](docs/verification-rc6.md)
+</details>
 
 ## Use with an agent
 
-Give the agent your brief and render. Have it write the rules before making any corrections, so it can test both versions against the same requirements.
+Give the agent your brief and source render. Paste this with them:
 
 ```text
-Use FrameClause to check this render against my brief. Write a shot list and
-run the checks before editing. Fix what the evidence supports, then rerun
-the same rules on a new render. Report anything you cannot verify.
+Write the shot rules before editing. Run FrameClause on the draft and show
+me the time ranges where it fails. Fix what the evidence supports, then
+compare the rerender against the same rules. Flag anything unverified.
 ```
 
-Use the CLI or [configure the local MCP server](docs/agent-quickstart.md). For source-level edits, follow the [Blender production guide](docs/produce.md). For traffic signals, routes, attachments, light changes, body motion and audio, see [world and soundtrack rules](docs/world.md).
+Use the CLI or [connect the local MCP server](docs/agent-quickstart.md). Full Blender rendering runs through the CLI.
 
-## What it does not do
+## What we tested
 
-FrameClause does not turn a prompt into a film, infer a character’s skeleton from an ordinary MP4 or certify realism. It can check specific evidence: motion in a region, the distance from an authored route, a declared joint range, a reference crop or silence in an audio window. Missing evidence remains unresolved.
+| Case | Observed result |
+| :--- | :--- |
+| Frozen subject | Detected in the draft; the revision passed the same check. |
+| Blender repair | Corrected a 13 cm cart offset and a 12° door-hinge error. |
+| Soundtrack | Both the input WAV and the encoded MP4 passed their configured audio checks. |
+| Test suite | 109 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
 
-The source package runs locally and needs no API key. Use only trusted projects with the optional Blender renderer. **1.0 RC6** is a release candidate. [Release status](docs/release.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Reproduce the results](docs/verification-rc6.md)
+
+FrameClause works from declared rules and evidence. It does not generate a film from a prompt, recover an accurate skeleton from an MP4 or judge whether an entire film looks real. Run the optional Blender renderer only on trusted projects. [Security](SECURITY.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
