@@ -1,4 +1,4 @@
-# FrameClause 1.0.0rc6
+# FrameClause 1.0.0rc7
 
 This is a source-only pre-release. The release candidate includes CLI and local MCP checks for shot rules, audio, rig/face telemetry, creative briefs, aligned pixel comparisons and local release gates. The runnable fixtures are synthetic. The README also includes a rendered case-study preview; its production files are not shipped. The README uses the FrameClause film-frame mascot and workflow symbols. The original lowercase wordmark remains a repository asset.
 
@@ -9,3 +9,5 @@ The release gate checks declared rules and source integrity. A passing result is
 This candidate adds a local Blender production and repair path and bounded caption repair. It builds a new render from an explicitly provided source scene; it does not invent new assets, infer reference fidelity, or certify photorealism.
 
 RC6 adds world telemetry, route and range repair, evaluated Blender bindings, and WAV preflight plus encoded audio checks.
+
+RC7 adds renderer-independent canvas and peak repair, color evidence for editorial review, a local preflight, and a runnable quickstart. Code tests and the first run were checked on Linux; this is still a release candidate.

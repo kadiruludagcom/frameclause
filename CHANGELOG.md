@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0rc7
+
+- Fit an existing local video to a target canvas without cropping, optionally reduce audio sample peaks, and verify the encoded MP4 without Blender.
+- Build an overlay-free color review sheet and timed visual cues; leave the editorial decision open.
+- Check prerequisites with `doctor` and verify a complete synthetic workflow with `quickstart`.
+
 ## 1.0.0rc6
 
 - Added renderer-neutral world checks for routes, attachments, event/state gates, cycles, ranges and jumps.

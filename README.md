@@ -5,12 +5,12 @@
 <h1 align="center">FrameClause</h1>
 
 <p align="center"><strong>Find the bad frame. Fix the source. Check the next render.</strong></p>
-<p align="center">Local video checks and Blender repairs for AI-assisted animation.</p>
+<p align="center">Local video checks, export fixes and Blender scene repair for AI-assisted animation.</p>
 <p align="center">
   <a href="#quickstart">Quickstart</a> · <a href="#use-with-an-agent">Agent setup</a> ·
   <a href="#what-we-tested">Test results</a> · <a href="README.tr.md">Türkçe</a>
 </p>
-<p align="center"><a href="docs/release.md">1.0 RC6</a> · <a href="LICENSE">MIT</a> · No API key required</p>
+<p align="center"><a href="docs/release.md">1.0 RC7</a> · <a href="LICENSE">MIT</a> · No API key required</p>
 
 ## Before and after: İstiklal, 2008
 
@@ -26,23 +26,30 @@ FrameClause measured a clearance risk between two people in the scene data. It m
 
 | Inspect | Repair | Compare | Verify |
 | :--- | :--- | :--- | :--- |
-| Find the shot and time range that broke a rule. | Apply supported corrections to a new Blender scene. | Rerun the same rules against the new render. | Keep the evidence; flag anything you couldn’t measure. |
+| Find the shot and time range that broke a rule. | Fix delivery format or audio peaks directly, or repair supported Blender scene data. | Rerun the same rules against the new render. | Keep the evidence; flag anything you couldn’t measure. |
 
 Check motion, on-screen text, reference crops and audio. With renderer data, also check joint limits, object clearance and paths. [Full manual](docs/manual.md) · [World and audio rules](docs/world.md) · [Blender production guide](docs/produce.md)
 
 ## Quickstart
 
-From the repository root, with Python 3.10+, FFmpeg and FFprobe on your PATH:
+From the repository root, with Python 3.10+ and FFmpeg (including FFprobe) on your PATH:
 
 ```sh
 python -m pip install .
-python examples/make_demo.py draft.mp4 --variant freeze
-python examples/make_demo.py revised.mp4 --variant pass
-frameclause check draft.mp4 --contract examples/demo-contract.json --out review --json
-frameclause compare draft.mp4 revised.mp4 --contract examples/demo-contract.json --out revision --json
+frameclause doctor
+frameclause quickstart --out first-run
 ```
 
-The draft check exits **1 on purpose**: one subject is frozen even though the rest of the shot moves. The next command marks that rule **fixed**. Open `review/report.html` for marked frames, or read `revision/compare.json` from your agent. Use new output folders on subsequent runs.
+No Blender, API key or upload is needed for this demo. It creates a two-second synthetic clip, fits it to a vertical canvas without cropping, lowers peaks and writes a color review sheet. Open `first-run/look/visual-review.html`.
+
+### Work on an existing video
+
+```sh
+frameclause repair-media draft.mp4 --canvas portrait --max-peak-dbfs -6 --out delivery
+frameclause visual-review delivery/repaired.mp4 --out look
+```
+
+`repair-media` never overwrites the source. `visual-review` gives an editor or vision-capable agent clean color frames and timed cues for dark/bright frames, low detail or large brightness changes. It does not grade beauty, realism, or anatomy. [Delivery fixes and editorial review](docs/delivery-review.md).
 
 <details>
 <summary>See the synthetic motion demo</summary>
@@ -70,7 +77,7 @@ Use the CLI or [connect the local MCP server](docs/agent-quickstart.md). Full Bl
 | Frozen subject | Detected in the draft; the revision passed the same check. |
 | Blender repair | Corrected a 13 cm cart offset and a 12° door-hinge error. |
 | Soundtrack | Both the input WAV and the encoded MP4 passed their configured audio checks. |
-| Test suite | 109 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
+| Test suite | 114 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
 
 [Reproduce the results](docs/verification-rc6.md)
 

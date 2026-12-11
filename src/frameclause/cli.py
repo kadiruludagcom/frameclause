@@ -64,6 +64,22 @@ def main(argv: list[str] | None=None) -> int:
         world.add_argument("trace",type=Path)
         world.add_argument("--out",type=Path,required=True)
         world.add_argument("--json",action="store_true")
+    dr=sub.add_parser("doctor",help="Check local tools and optional adapters without changing anything.")
+    dr.add_argument("--json",action="store_true")
+    repair=sub.add_parser("repair-media",help="Fit to a no-crop canvas or reduce audio peaks, without Blender.")
+    repair.add_argument("video",type=Path)
+    repair.add_argument("--out",type=Path,required=True)
+    repair.add_argument("--canvas",choices=["portrait","landscape","square"])
+    repair.add_argument("--max-peak-dbfs",type=float)
+    repair.add_argument("--dry-run",action="store_true")
+    repair.add_argument("--json",action="store_true")
+    editorial=sub.add_parser("visual-review",help="Collect color frames and timed visual cues for editorial review.")
+    editorial.add_argument("video",type=Path)
+    editorial.add_argument("--out",type=Path,required=True)
+    editorial.add_argument("--json",action="store_true")
+    first=sub.add_parser("quickstart",help="Make a synthetic clip, repair it and write a review pack.")
+    first.add_argument("--out",type=Path,required=True)
+    first.add_argument("--json",action="store_true")
     check=sub.add_parser("check",help="Analyze a video and write JSON, HTML and evidence PNGs.")
     check.add_argument("video",type=Path)
     spec=check.add_mutually_exclusive_group(required=True)
@@ -159,6 +175,27 @@ def main(argv: list[str] | None=None) -> int:
     prod.add_argument("--root",type=Path);prod.add_argument("--out",type=Path,required=True);prod.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
+        if args.command in {"doctor","repair-media","visual-review","quickstart"}:
+            if args.command=="doctor":
+                from .doctor import doctor
+                result=doctor()
+                if not args.json:
+                    for part,val in result["checks"].items():
+                        print(f"{part}: {val['status']}"+("" if val["required"] else " (optional)"))
+            elif args.command=="quickstart":
+                from .quickstart import quickstart
+                result=quickstart(args.out)
+            elif args.command=="repair-media":
+                from .media_repair import repair_media
+                result=repair_media(args.video,args.out,canvas=args.canvas,peak=args.max_peak_dbfs,dry_run=args.dry_run)
+            else:
+                from .visual_review import visual_review
+                result=visual_review(args.video,args.out)
+            if args.json:
+                print(json.dumps(result,allow_nan=False))
+            else:
+                print(f"Decision: {result['decision']}"+(f"; output: {args.out}" if hasattr(args,"out") else ""))
+            return result.get("exit_code",0)
         if args.command in {"produce","motion-repair","text-repair","world-check","world-repair"}:
             from .agent import save_json
             if args.command=="produce":

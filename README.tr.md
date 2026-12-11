@@ -5,8 +5,8 @@
 <h1 align="center">FrameClause</h1>
 
 <p align="center"><strong>Hatalı kareyi bul, sahneyi düzelt, yeni renderı kontrol et.</strong></p>
-<p align="center">Yapay zekâyla hazırlanan animasyonlar için yerel video denetimi ve Blender düzeltmeleri.</p>
-<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC6</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
+<p align="center">Yapay zekâyla hazırlanan animasyonlar için yerel video denetimi, çıktı düzeltmeleri ve Blender onarımı.</p>
+<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC7</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
 
 ## İstiklal, 2008: önce ve sonra
 
@@ -22,7 +22,7 @@
 
 | İncele | Düzelt | Karşılaştır | Doğrula |
 | :--- | :--- | :--- | :--- |
-| Hatanın hangi saniyede olduğunu bul. | Desteklenen düzeltmeyi Blender sahnesinin kopyasına uygula. | Yeni renderı aynı kurallarla test et. | Kanıtı sakla, ölçemediğini işaretle. |
+| Hatanın hangi saniyede olduğunu bul. | Kırpmadan kadrajı ve ses tepesini düzelt; Blender sahnesinde desteklenen düzenlemeleri uygula. | Yeni renderı aynı kurallarla test et. | Kanıtı sakla, ölçemediğini işaretle. |
 
 Video hareketi, metin, referans kare ve ses kontrol edilebilir. Sahne verisi varsa eklem açısı, nesne mesafesi ve rotalar da ölçülebilir. FrameClause sıfırdan film üretmez veya bir MP4’ten güvenilir iskelet çıkarmaz.
 
@@ -32,11 +32,12 @@ Python 3.10+, FFmpeg ve FFprobe kuruluysa repo klasöründe çalıştır:
 
 ```sh
 python -m pip install .
-python examples/make_demo.py draft.mp4 --variant freeze
-python examples/make_demo.py revised.mp4 --variant pass
-frameclause compare draft.mp4 revised.mp4 --contract examples/demo-contract.json --out revision --json
+frameclause doctor
+frameclause quickstart --out ilk-deneme
 ```
 
-İlk videoda donan karakter, ikinci videoda aynı kuralı geçer. Sonuç `revision/compare.json` dosyasına yazılır. Linux’ta 109 test geçti; Windows ve macOS henüz doğrulanmadı.
+Demo Blender istemez. Dikey bir MP4 ve renkli inceleme sayfası çıkarır. Kendi videonda `repair-media` ile kırpmadan formata oturtabilir, ses tepesini düşürebilirsin. `visual-review` şüpheli kareleri zamanı ile gösterir; estetik veya gerçekçilik notu vermez. [Adımlar ve sınırlar](docs/delivery-review.md).
+
+Linux’ta 114 test geçti; Windows ve macOS henüz doğrulanmadı.
 
 [Ajan kurulumu](docs/agent-quickstart.md) · [Blender ile yeniden render](docs/produce.md) · [Testleri tekrarla](docs/verification-rc6.md) · [Güvenlik](SECURITY.md)
