@@ -9,3 +9,15 @@
 - Two Node tests passed: bone hierarchy transforms and unit conversion, and malformed telemetry rejection.
 - Also verified both original PNG sequences directly with the FrameClause v0.5 CLI (no H.264 intermediary): same 0.000–2.917 s courier failure, fixed candidate, unchanged signal and format. Both real rig telemetry files were checked via the v0.5 CLI (exit 1 then 0).
 - Independently rendered the visible articulated leg fixture in WebGL with 36 frames per variant. The foot moved 0.64 m in the drifting clip and 0.00 m in the pinned clip; floor and shin-length still passed. These were checked from emitted world-space bone samples with the v0.5 CLI.
+
+
+## Surface detail (WebGL)
+
+With the package lock installed (`npm ci`) in this directory:
+
+```sh
+node --test surface-detail.test.mjs
+"${CHROMIUM:-chromium}" --headless --disable-dev-shm-usage   --enable-unsafe-swiftshader --use-angle=swiftshader --allow-file-access-from-files   --dump-dom "file://$PWD/fixture/surface.html"
+```
+
+Use the trusted local fixture only. Linux with Three.js r187 and Chromium/SwiftShader: 4 material tests passed. The fixture found 28,617 changed pixels (9,818 in the interior region), while restoring the original material returned exactly the baseline pixels. These counts are one reproduced sample, not expected bit-for-bit results for every GPU.

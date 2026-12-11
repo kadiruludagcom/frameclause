@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Hatalı kareyi bul, sahneyi düzelt, yeni renderı kontrol et.</strong></p>
 <p align="center">Yapay zekâyla hazırlanan animasyonlar için yerel video denetimi, çıktı düzeltmeleri ve Blender onarımı.</p>
-<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC8</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
+<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC9</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
 
 ## İstiklal, 2008: önce ve sonra
 
@@ -38,8 +38,8 @@ frameclause quickstart --out ilk-deneme
 
 Demo Blender istemez. Dikey bir MP4 ve renkli inceleme sayfası çıkarır. Kendi videonda `repair-media` ile kırpmadan formata oturtabilir, ses tepesini düşürebilirsin. `visual-review` şüpheli kareleri zamanı ile gösterir; estetik veya gerçekçilik notu vermez. [Adımlar ve sınırlar](docs/delivery-review.md).
 
-Linux’ta 116 test geçti; Windows ve macOS henüz doğrulanmadı.
+Linux’ta 118 test geçti; Windows ve macOS henüz doğrulanmadı.
 
 [Ajan kurulumu](docs/agent-quickstart.md) · [Blender ile yeniden render](docs/produce.md) · [Testleri tekrarla](docs/verification-rc6.md) · [Güvenlik](SECURITY.md)
 
-Sahnedeki düz malzemeye seçimli, kaynak dosyayı koruyan doku eklemek için [yüzey dokusu rehberi](docs/surface-detail.md).
+Blender ve Three.js’te seçili düz yüzeylere doku ve kabartı eklemek için [yüzey dokusu rehberi](docs/surface-detail.md).

@@ -86,3 +86,8 @@ frameclause rig-check leg-pinned/rig.json --out leg-pinned-report --json
 ```
 
 The knee bends in both clips. In the faulty clip the declared planted foot travels sideways with the pelvis. In the corrected clip the foot stays pinned and an analytical two-link solution keeps the shin and thigh lengths fixed.
+
+
+## Optional surface detail
+
+[Use the shared plan](../../docs/surface-detail.md#threejs-webgl) to add grain and bump to a named, UV-mapped WebGL mesh without changing source assets. Run the pinned material tests with `node --test surface-detail.test.mjs`. The local [WebGL fixture](fixture/surface.html) compares material-on, material-off and restored pixels; see [verification](VERIFIED.md#surface-detail-webgl).

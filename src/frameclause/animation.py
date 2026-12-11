@@ -90,34 +90,34 @@ def _bound(size,n):
         raise ValueError("animation exceeds the native decode budget; split it or use a compressed video")
 
 
-def _gray(im,width,height):
+def _pixels(im,width,height,color=False):
     # Fixed neutral backdrop for transparency: visible appearance, not hidden RGB.
     rgba=im.convert("RGBA").resize((width,height),Image.Resampling.BOX)
     bg=Image.new("RGBA",rgba.size,(24,24,24,255))
-    return np.asarray(Image.alpha_composite(bg,rgba).convert("L")).copy()
+    return np.asarray(Image.alpha_composite(bg,rgba).convert("RGB" if color else "L")).copy()
 
 
-def decoded(s:Source,width:int,height:int):
+def decoded(s:Source,width:int,height:int,*,color:bool=False):
     from .core import InputError
     try:
         if s.timing=="gif":
             with Image.open(s.files[0],formats=("GIF",)) as im:
                 for i,delay in enumerate(s.intervals):
                     im.seek(i)
-                    yield delay,_gray(im,width,height)
+                    yield delay,_pixels(im,width,height,color)
         else:
             for p,delay in zip(s.files,s.intervals):
                 with Image.open(p,formats=("PNG",)) as im:
                     if im.size!=s.size: raise InputError("sequence dimensions changed while reading it")
-                    yield delay,_gray(im,width,height)
+                    yield delay,_pixels(im,width,height,color)
     except (OSError, ValueError, EOFError) as exc:
         raise InputError(f"animation decoding failed: {exc}") from exc
 
 
-def sampled(s:Source,width:int,height:int,fps:int,end:float):
+def sampled(s:Source,width:int,height:int,fps:int,end:float,*,color:bool=False):
     """Sample presentation intervals by timestamp; don't assume each GIF frame has the same delay."""
     i=0; boundary=0.
-    for delay,img in decoded(s,width,height):
+    for delay,img in decoded(s,width,height,color=color):
         boundary+=delay
         while i/fps<boundary-1e-8 and i/fps<end-1e-8:
             yield img

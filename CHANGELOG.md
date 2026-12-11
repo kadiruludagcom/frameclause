@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0rc9
+
+- Add a native Three.js WebGL surface adapter with bounded shared plans, preview, and restore.
+- Extend color visual review to timed GIF and numbered PNG exports.
+
 ## 1.0.0rc8
 
 - Apply bounded, procedural Blender surface detail to explicit material slots with a separate verified scene.

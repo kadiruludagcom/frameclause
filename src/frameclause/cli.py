@@ -76,6 +76,7 @@ def main(argv: list[str] | None=None) -> int:
     editorial=sub.add_parser("visual-review",help="Collect color frames and timed visual cues for editorial review.")
     editorial.add_argument("video",type=Path)
     editorial.add_argument("--out",type=Path,required=True)
+    editorial.add_argument("--sequence-fps",type=float,help="Required for a numbered PNG sequence.")
     editorial.add_argument("--json",action="store_true")
     first=sub.add_parser("quickstart",help="Make a synthetic clip, repair it and write a review pack.")
     first.add_argument("--out",type=Path,required=True)
@@ -201,7 +202,7 @@ def main(argv: list[str] | None=None) -> int:
                 result=repair_media(args.video,args.out,canvas=args.canvas,peak=args.max_peak_dbfs,dry_run=args.dry_run)
             else:
                 from .visual_review import visual_review
-                result=visual_review(args.video,args.out)
+                result=visual_review(args.video,args.out,sequence_fps=args.sequence_fps)
             if args.json:
                 print(json.dumps(result,allow_nan=False))
             else:

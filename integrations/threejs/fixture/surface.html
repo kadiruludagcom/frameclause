@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>FrameClause Three.js surface verification</title>
+<body>
+<output id="report">pending</output>
+<script type="module">
+import * as THREE from "../node_modules/three/build/three.module.js";
+import {applySurfaceDetail} from "../surface-detail.mjs";
+try {
+  const renderer = new THREE.WebGLRenderer({antialias:false});
+  renderer.setSize(352,256,false);
+  const target = new THREE.WebGLRenderTarget(352,256);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x15181c);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x534037,1.5));
+  const light = new THREE.DirectionalLight(0xffeee0,3);
+  light.position.set(-2,3,2);
+  scene.add(light);
+  const camera = new THREE.PerspectiveCamera(40,352/256,.1,10);
+  camera.position.set(0,0,4);
+  const geometry = new THREE.PlaneGeometry(2.5,1.65);
+  const material = new THREE.MeshStandardMaterial({color:0x997150,roughness:.86});
+  material.name = "Limestone";
+  const panel = new THREE.Mesh(geometry,material);
+  panel.name = "Facade";
+  scene.add(panel);
+  function read() {
+    const raw = new Uint8Array(352*256*4);
+    renderer.setRenderTarget(target);
+    renderer.render(scene,camera);
+    renderer.readRenderTargetPixels(target,0,0,352,256,raw);
+    return raw;
+  }
+  const original = read();
+  const plan = {version:1,targets:[{object:"Facade",slot:0,expected_material:"Limestone",
+    scale:38,strength:.5,distance:.02,color_variation:.16}]};
+  const repair = applySurfaceDetail(THREE,scene,plan);
+  const revised = read();
+  repair.restore();
+  const restored = read();
+  let changed=0, restoredDiff=0, interiorChanges=0;
+  for (let i=0;i<original.length;i+=4) {
+    if (original[i]!==revised[i] || original[i+1]!==revised[i+1] || original[i+2]!==revised[i+2]) {
+      changed++;
+      const x=(i/4)%352, y=Math.floor(i/4/352);
+      if (x>=112&&x<240&&y>=86&&y<170) interiorChanges++;
+    }
+    if (original[i]!==restored[i] || original[i+1]!==restored[i+1] || original[i+2]!==restored[i+2]) restoredDiff++;
+  }
+  if (interiorChanges<4000 || restoredDiff!==0) throw new Error("Expected visible procedural detail and an exact restore.");
+  document.querySelector("#report").textContent = JSON.stringify({status:"pass",three:THREE.REVISION,
+      changedPixels:changed,interiorChangedPixels:interiorChanges,restoredDiff,targets:repair.report.targets.length});
+} catch (error) {
+  document.querySelector("#report").textContent = JSON.stringify({status:"fail",error:String(error)});
+}
+</script>
+</body>
+</html>
