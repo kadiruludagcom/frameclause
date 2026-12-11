@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "source": "renderer",
+  "space": "scene_px",
+  "tracks": {
+    "walker": [
+      {
+        "time": 0,
+        "points": {
+          "heel": [
+            0.0,
+            20
+          ],
+          "deck": [
+            0,
+            20
+          ],
+          "hip": [
+            0,
+            0
+          ],
+          "knee": [
+            3,
+            8
+          ],
+          "ankle": [
+            0,
+            16
+          ],
+          "wrist": [
+            0,
+            12
+          ]
+        }
+      },
+      {
+        "time": 0.125,
+        "points": {
+          "heel": [
+            7.6,
+            20
+          ],
+          "deck": [
+            5,
+            20
+          ],
+          "hip": [
+            5,
+            0
+          ],
+          "knee": [
+            8,
+            8
+          ],
+          "ankle": [
+            5,
+            16
+          ],
+          "wrist": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "time": 0.25,
+        "points": {
+          "heel": [
+            15.2,
+            20
+          ],
+          "deck": [
+            10,
+            20
+          ],
+          "hip": [
+            10,
+            0
+          ],
+          "knee": [
+            7,
+            8
+          ],
+          "ankle": [
+            10,
+            22
+          ],
+          "wrist": [
+            10,
+            12
+          ]
+        }
+      },
+      {
+        "time": 0.375,
+        "points": {
+          "heel": [
+            22.8,
+            20
+          ],
+          "deck": [
+            15,
+            20
+          ],
+          "hip": [
+            15,
+            0
+          ],
+          "knee": [
+            18,
+            8
+          ],
+          "ankle": [
+            15,
+            16
+          ],
+          "wrist": [
+            53,
+            12
+          ]
+        }
+      },
+      {
+        "time": 0.5,
+        "points": {
+          "heel": [
+            30.4,
+            20
+          ],
+          "deck": [
+            20,
+            20
+          ],
+          "hip": [
+            20,
+            0
+          ],
+          "knee": [
+            23,
+            8
+          ],
+          "ankle": [
+            20,
+            16
+          ],
+          "wrist": [
+            20,
+            12
+          ]
+        }
+      }
+    ]
+  },
+  "rules": [
+    {
+      "track": "walker",
+      "start": 0,
+      "end": 0.5,
+      "max_gap_s": 0.13,
+      "id": "plant",
+      "type": "plant_drift",
+      "point": "heel",
+      "anchor": "deck",
+      "max_px": 2
+    },
+    {
+      "track": "walker",
+      "start": 0,
+      "end": 0.5,
+      "max_gap_s": 0.13,
+      "id": "bend",
+      "type": "joint_bend",
+      "a": "hip",
+      "joint": "knee",
+      "b": "ankle",
+      "side": "clockwise",
+      "min_sine": 0.08
+    },
+    {
+      "track": "walker",
+      "start": 0,
+      "end": 0.5,
+      "max_gap_s": 0.13,
+      "id": "seam",
+      "type": "jump",
+      "point": "wrist",
+      "max_px_s": 90
+    },
+    {
+      "track": "walker",
+      "start": 0,
+      "end": 0.5,
+      "max_gap_s": 0.13,
+      "id": "leg",
+      "type": "limb_length",
+      "a": "knee",
+      "b": "ankle",
+      "rest_px": 8.54,
+      "max_fraction": 0.15
+    }
+  ]
+}

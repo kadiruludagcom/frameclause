@@ -10,7 +10,7 @@
   <a href="#quickstart">Quickstart</a> · <a href="#use-with-an-agent">Agent setup</a> ·
   <a href="#what-we-tested">Test results</a> · <a href="README.tr.md">Türkçe</a>
 </p>
-<p align="center"><a href="docs/release.md">1.0 RC9</a> · <a href="LICENSE">MIT</a> · No API key required</p>
+<p align="center"><a href="docs/release.md">1.0 RC10</a> · <a href="LICENSE">MIT</a> · No API key required</p>
 
 ## Before and after: İstiklal, 2008
 
@@ -77,8 +77,10 @@ Use the CLI or [connect the local MCP server](docs/agent-quickstart.md). Full Bl
 | Frozen subject | Detected in the draft; the revision passed the same check. |
 | Blender repair | Corrected a 13 cm cart offset and a 12° door-hinge error. |
 | Soundtrack | Both the input WAV and the encoded MP4 passed their configured audio checks. |
-| Test suite | 118 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
+| Test suite | 122 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
 
 [Reproduce the results](docs/verification-rc6.md)
 
 FrameClause works from declared rules and evidence. It does not generate a film from a prompt, recover an accurate skeleton from an MP4 or judge whether an entire film looks real. Run the optional Blender renderer only on trusted projects. [Security](SECURITY.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+For 2D character motion and video-generation retries, see [2D motion review](docs/pose2d.md).

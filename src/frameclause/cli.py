@@ -180,8 +180,20 @@ def main(argv: list[str] | None=None) -> int:
     material.add_argument("--out",type=Path,required=True)
     material.add_argument("--dry-run",action="store_true")
     material.add_argument("--json",action="store_true")
+    pose=sub.add_parser("pose2d-check",help="Check authored 2D animation landmarks and write a timed retry queue.")
+    pose.add_argument("trace",type=Path)
+    pose.add_argument("--out",type=Path,required=True)
+    pose.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
+        if args.command=="pose2d-check":
+            from .agent import save_json
+            from .pose2d import pose2d_check,read_pose2d
+            data=pose2d_check(read_pose2d(args.trace))
+            args.out.mkdir(parents=True,exist_ok=False)
+            save_json(args.out/"pose2d-result.json",data)
+            print(json.dumps(data,allow_nan=False) if args.json else f"Decision: {data['decision']}; output: {args.out}")
+            return data["exit_code"]
         if args.command=="surface-detail":
             from .surface import surface_detail
             result=surface_detail(args.scene,args.plan,args.out,dry=args.dry_run)

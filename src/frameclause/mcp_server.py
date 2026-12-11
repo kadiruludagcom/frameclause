@@ -272,6 +272,16 @@ def run_mcp(root:Path) -> int:
             out.mkdir(parents=True,exist_ok=False);save_json(out/"contact-result.json",data)
             return {**data,"report":ws.relative(out/"contact-result.json")}
 
+    @server.tool(name="frameclause_pose2d_check",annotations=artifacts,structured_output=True)
+    def pose2d_tool(trace:str) -> dict[str,Any]:
+        """Check fixed-camera 2D landmarks. Model estimates can suggest fixes; only measured evidence can pass."""
+        from .pose2d import pose2d_check,read_pose2d
+        from .agent import save_json
+        with ws.lock:
+            data=pose2d_check(read_pose2d(ws.resolve(trace)));out=ws.output()
+            out.mkdir(parents=True,exist_ok=False);save_json(out/"pose2d-result.json",data)
+            return {**data,"report":ws.relative(out/"pose2d-result.json")}
+
     @server.tool(name="frameclause_read_image",annotations=read)
     def evidence_tool(path:str):
         """Read a generated contact sheet or highlighted PNG from the current MCP session as an image, not arbitrary project files."""

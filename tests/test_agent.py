@@ -83,7 +83,15 @@ class AgentCLI(unittest.TestCase):
                     async with ClientSession(r,w) as session:
                         await session.initialize()
                         tools={t.name for t in (await session.list_tools()).tools}
-                        self.assertEqual(len(tools),19)
+                        self.assertEqual(len(tools),20)
+                        self.assertIn("frameclause_pose2d_check",tools)
+                        pose=json.loads((BASE/"examples/pose2d/clean.json").read_text())
+                        pose["source"]="model_estimate"
+                        (root/"pose.json").write_text(json.dumps(pose))
+                        pr=await session.call_tool("frameclause_pose2d_check",{"trace":"pose.json"})
+                        self.assertFalse(pr.isError)
+                        self.assertEqual(pr.structuredContent["decision"],"needs_review")
+                        self.assertTrue((root/pr.structuredContent["report"]).is_file())
                         world={"version":1,"samples":[{"time":0,"channels":{"door":-10}},
                                                       {"time":1,"channels":{"door":20}}],
                                "rules":[{"id":"hinge","type":"range","channel":"door","min":0,"max":90,"repair_max":15}]}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0rc10
+
+- Check 2D contacts, bend direction, segment length and landmark jumps, and emit timed retry tickets for video agents over CLI and local MCP.
+
 ## 1.0.0rc9
 
 - Add a native Three.js WebGL surface adapter with bounded shared plans, preview, and restore.
