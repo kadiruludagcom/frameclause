@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0rc11
+
+- Detect flipped normals and excess twist in authored hand–object contacts even when the anchor does not slip.
+
 ## 1.0.0rc10
 
 - Check 2D contacts, bend direction, segment length and landmark jumps, and emit timed retry tickets for video agents over CLI and local MCP.

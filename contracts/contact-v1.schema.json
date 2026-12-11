@@ -117,6 +117,32 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100
+          },
+          "max_normal_error_deg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "max_twist_error_deg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "joint_axes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "normal_alignment": {
+            "enum": [
+              "aligned",
+              "opposed"
+            ]
           }
         },
         "required": [
@@ -128,7 +154,30 @@
           "end",
           "max_gap_m",
           "max_drift_m"
-        ]
+        ],
+        "dependentRequired": {
+          "joint_axes": [
+            "normal_alignment",
+            "max_normal_error_deg",
+            "surface_axes"
+          ],
+          "normal_alignment": [
+            "joint_axes",
+            "max_normal_error_deg",
+            "surface_axes"
+          ],
+          "max_normal_error_deg": [
+            "joint_axes",
+            "normal_alignment",
+            "surface_axes"
+          ],
+          "max_twist_error_deg": [
+            "joint_axes",
+            "normal_alignment",
+            "max_normal_error_deg",
+            "surface_axes"
+          ]
+        }
       },
       "minItems": 1,
       "maxItems": 32

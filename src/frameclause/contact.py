@@ -56,6 +56,17 @@ def _read_trace(doc):
     return np.asarray(ts), rows, rules
 
 
+def _basis(A, B):
+    nA=np.linalg.norm(A,axis=1)
+    x=A/np.maximum(nA[:,None],1e-10)
+    y=B-np.sum(B*x,axis=1)[:,None]*x
+    ny=np.linalg.norm(y,axis=1)
+    if np.any(nA<1e-8) or np.any(ny<np.maximum(1e-8,np.linalg.norm(B,axis=1)*1e-6)):
+        return None
+    y/=ny[:,None]
+    return x,y,np.cross(x,y)
+
+
 def contact_check(doc):
     t, rows, rules = _read_trace(doc)
     findings, ids = [], set()
@@ -63,7 +74,8 @@ def contact_check(doc):
         if not isinstance(rule,dict):
             raise InputError("contact rule must be an object")
         required = {"id","type","joint","target","start","end","max_gap_m","max_drift_m"}
-        allow(required | {"max_gap_s","max_speed_mps","surface_axes","max_penetration_m"},rule,"contact rule")
+        allow(required | {"max_gap_s","max_speed_mps","surface_axes","max_penetration_m","joint_axes","normal_alignment",
+                          "max_normal_error_deg","max_twist_error_deg"},rule,"contact rule")
         if not required <= rule.keys():
             raise InputError(f"missing contact rule fields: {', '.join(sorted(required-rule.keys()))}")
         rid = _name(rule["id"],"rule id")
@@ -76,7 +88,16 @@ def contact_check(doc):
         axes = rule.get("surface_axes",[])
         if "surface_axes" in rule and (not isinstance(axes,list) or len(axes)!=2):
             raise InputError(f"{rid}: surface_axes must name two surface reference points")
-        names = [joint,target,*(_name(x,"surface axis") for x in axes)]
+        grip_keys={"joint_axes","normal_alignment","max_normal_error_deg","max_twist_error_deg"}
+        grip=bool(grip_keys & rule.keys())
+        if grip and not {"joint_axes","normal_alignment","max_normal_error_deg","surface_axes"} <= rule.keys():
+            raise InputError(f"{rid}: grip orientation requires both frames and an explicit normal alignment and limit.")
+        joint_axes=rule["joint_axes"] if grip else []
+        if grip and (not isinstance(joint_axes,list) or len(joint_axes)!=2 or rule["normal_alignment"] not in ("aligned","opposed")):
+            raise InputError(f"{rid}: supply two joint axis locators and aligned or opposed normal alignment.")
+        names = [joint,target,*(_name(x,"surface axis") for x in axes),*(_name(x,"joint axis") for x in joint_axes)]
+        normal_limit=numeric(rule["max_normal_error_deg"],"max_normal_error_deg",0,180) if grip else None
+        twist_limit=numeric(rule["max_twist_error_deg"],"max_twist_error_deg",0,180) if "max_twist_error_deg" in rule else None
         if len(set(names)) != len(names):
             raise InputError(f"{rid}: all named contact locators must be distinct")
         if "max_penetration_m" in rule and not axes:
@@ -93,7 +114,7 @@ def contact_check(doc):
         idx = np.flatnonzero((t >= start-1e-8) & (t <= end+1e-8))
         ts = t[idx]
         base = dict(rule=rid,kind="support_contact",joint=joint,target=target,
-                    window_start=start,window_end=end,mode="surface" if axes else "point")
+                    window_start=start,window_end=end,mode="grip" if grip else ("surface" if axes else "point"))
         needed = set(names)
         if (len(ts)<2 or max(ts[0]-start,end-ts[-1],float(np.diff(ts).max(initial=0)))>sample_gap+1e-8
                 or any(not needed<=rows[i].keys() for i in idx)):
@@ -104,16 +125,12 @@ def contact_check(doc):
         offset = coords[joint]-coords[target]
         if axes:
             A,B = (coords[name]-coords[target] for name in axes)
-            nA = np.linalg.norm(A,axis=1)
-            x = A / np.maximum(nA[:,None],1e-10)
-            y = B-np.sum(B*x,axis=1)[:,None]*x
-            ny = np.linalg.norm(y,axis=1)
-            if np.any(nA<1e-8) or np.any(ny<np.maximum(1e-8,np.linalg.norm(B,axis=1)*1e-6)):
+            basis=_basis(A,B)
+            if basis is None:
                 findings.append(dict(base,status="inconclusive",severity="warning",intervals=[],interval_count=0,
                                      message="Surface frame is undefined: its axis locators coincide or are collinear."))
                 continue
-            y /= ny[:,None]
-            z = np.cross(x,y)
+            x,y,z=basis
             local = np.column_stack([np.sum(offset*v,axis=1) for v in (x,y,z)])
             metrics = [("separation_m",np.maximum(local[:,2],0),limit_gap),
                        ("penetration_m",np.maximum(-local[:,2],0),limit_depth)]
@@ -121,6 +138,24 @@ def contact_check(doc):
         else:
             metrics = [("separation_m",np.linalg.norm(offset,axis=1),limit_gap)]
             local = tangent = offset
+        undefined_twist=False
+        if grip:
+            palm=_basis(*(coords[name]-coords[joint] for name in joint_axes))
+            if palm is None:
+                findings.append(dict(base,status="inconclusive",severity="warning",intervals=[],interval_count=0,
+                                     message="Joint frame is undefined: its locator directions collapse."))
+                continue
+            palm_x, _, palm_z = palm
+            sign=1 if rule["normal_alignment"]=="aligned" else -1
+            normal_deg=np.degrees(np.arccos(np.clip(sign*np.sum(palm_z*z,axis=1),-1,1)))
+            metrics.append(("grip_normal_error_deg",normal_deg,normal_limit))
+            if twist_limit is not None:
+                along=np.sum(palm_x*x,axis=1)
+                across=np.sum(palm_x*y,axis=1)
+                valid=np.hypot(along,across)>1e-5
+                undefined_twist=not np.all(valid)
+                twist_deg=np.where(valid,np.abs(np.degrees(np.arctan2(across,along))),0.)
+                metrics.append(("grip_twist_error_deg",twist_deg,twist_limit))
         metrics.append(("drift_m",np.linalg.norm(tangent-tangent[0],axis=1),limit_drift))
         if limit_speed is not None:
             metrics.append(("relative_speed_mps",np.r_[0.,np.linalg.norm(np.diff(local,axis=0),axis=1)/np.diff(ts)],limit_speed))
@@ -133,10 +168,12 @@ def contact_check(doc):
             readings[key] = {"max":round(float(values.max()),8),"limit":limit,
                               "intervals":intervals[:64],"interval_count":len(intervals)}
         intervals = _intervals(ts,violations)
-        findings.append(dict(base,status="fail" if intervals else "pass",severity="error" if intervals else None,
+        findings.append(dict(base,status="fail" if intervals else ("inconclusive" if undefined_twist else "pass"),
+                             severity="error" if intervals else ("warning" if undefined_twist else None),
                              intervals=intervals[:64],interval_count=len(intervals),metrics=readings,
-                             message=("Declared contact slipped, separated, or penetrated beyond its limits."
-                                      if intervals else "Contact stayed within all authored limits.")))
+                             message=("Declared contact or orientation exceeded authored limits." if intervals else
+                                      ("Grip twist could not be projected in part of the window." if undefined_twist else
+                                       "Contact stayed within all authored limits."))))
     code = 1 if any(f["status"]=="fail" for f in findings) else 2 if any(f["status"]=="inconclusive" for f in findings) else 0
     return dict(schema=1,decision=("pass","fail","needs_review")[code],exit_code=code,findings=findings)
 

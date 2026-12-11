@@ -1,4 +1,4 @@
-# FrameClause 1.0.0rc10
+# FrameClause 1.0.0rc11
 
 This is a source-only pre-release. The release candidate includes CLI and local MCP checks for shot rules, audio, rig/face telemetry, creative briefs, aligned pixel comparisons and local release gates. The runnable fixtures are synthetic. The README also includes a rendered case-study preview; its production files are not shipped. The README uses the FrameClause film-frame mascot and workflow symbols. The original lowercase wordmark remains a repository asset.
 
@@ -17,3 +17,5 @@ RC8 adds explicit Blender surface detail: procedural bump and optional base-colo
 RC9 extends the same surface plan to Three.js WebGL and adds color review for timed GIF and numbered PNG outputs. No universal material adapter or automatic video-to-material recovery is claimed.
 
 RC10 adds [2D motion checks and model retry tickets](pose2d.md) via CLI and local MCP.
+
+RC11 adds [grip normal and twist checks](../examples/contact/README.md#check-grip-orientation) on independently authored palm and prop frames. Distance alone can pass when a hand is reversed.

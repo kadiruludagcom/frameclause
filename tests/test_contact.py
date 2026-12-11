@@ -88,6 +88,35 @@ class TestContact(unittest.TestCase):
         self.assertEqual(r["exit_code"],1)
         self.assertEqual([f["status"] for f in r["findings"]],["inconclusive","fail"])
 
+    def test_grip_detects_flip_with_zero_separation(self):
+        t=trace()
+        for index,sample in enumerate(t["samples"]):
+            q=sample["joints"];theta=index*.27
+            q["sole_x"]=[q["sole"][0]+math.cos(theta),q["sole"][1]+math.sin(theta),q["sole"][2]]
+            q["sole_y"]=[q["sole"][0]-math.sin(theta),q["sole"][1]+math.cos(theta),q["sole"][2]]
+        t["rules"][0].update(joint_axes=["sole_x","sole_y"],normal_alignment="aligned",
+                             max_normal_error_deg=25,max_twist_error_deg=35)
+        clean=contact_check(t)
+        self.assertEqual(clean["decision"],"pass")
+        self.assertEqual(clean["findings"][0]["metrics"]["grip_twist_error_deg"]["max"],0)
+        for j,key in enumerate(("sole_x","sole_y"),start=3):
+            q=t["samples"][j]["joints"]
+            q[key]=[2*a-b for a,b in zip(q["sole"],q[key])]
+        failed=contact_check(t)["findings"][0]
+        self.assertEqual(failed["metrics"]["separation_m"]["max"],0)
+        self.assertEqual(failed["metrics"]["grip_normal_error_deg"]["intervals"],[dict(start=.3,end=.4)])
+        self.assertEqual(failed["metrics"]["grip_twist_error_deg"]["intervals"],[dict(start=.3,end=.3)])
+        self.assertEqual(failed["status"],"fail")
+
+    def test_grip_requires_a_separate_complete_frame(self):
+        t=trace()
+        t["rules"][0]["max_normal_error_deg"]=30
+        with self.assertRaises(InputError):
+            contact_check(t)
+        t["rules"][0].update(joint_axes=["sole_x","sole_y"],normal_alignment="opposed")
+        result=contact_check(t)
+        self.assertEqual(result["findings"][0]["status"],"inconclusive")
+
     def test_reader_limit(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"contact.json"

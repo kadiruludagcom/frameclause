@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Hatalı kareyi bul, sahneyi düzelt, yeni renderı kontrol et.</strong></p>
 <p align="center">Yapay zekâyla hazırlanan animasyonlar için yerel video denetimi, çıktı düzeltmeleri ve Blender onarımı.</p>
-<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC10</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
+<p align="center"><a href="README.md">English</a> · <a href="docs/release.md">1.0 RC11</a> · <a href="LICENSE">MIT</a> · API anahtarı gerekmez</p>
 
 ## İstiklal, 2008: önce ve sonra
 
@@ -38,7 +38,7 @@ frameclause quickstart --out ilk-deneme
 
 Demo Blender istemez. Dikey bir MP4 ve renkli inceleme sayfası çıkarır. Kendi videonda `repair-media` ile kırpmadan formata oturtabilir, ses tepesini düşürebilirsin. `visual-review` şüpheli kareleri zamanı ile gösterir; estetik veya gerçekçilik notu vermez. [Adımlar ve sınırlar](docs/delivery-review.md).
 
-Linux’ta 122 test geçti; Windows ve macOS henüz doğrulanmadı.
+Linux’ta 124 test geçti; Windows ve macOS henüz doğrulanmadı.
 
 [Ajan kurulumu](docs/agent-quickstart.md) · [Blender ile yeniden render](docs/produce.md) · [Testleri tekrarla](docs/verification-rc6.md) · [Güvenlik](SECURITY.md)
 
