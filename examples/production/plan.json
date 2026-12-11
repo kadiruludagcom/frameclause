@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "times": [0, 0.5833333333333334],
+  "clearance": 0.04,
+  "max_shift": 0.6,
+  "objects": {"copper": "Copper", "mint": "Mint"},
+  "tracks": [
+    {"id": "copper", "radius": 0.24, "half_height": 0.44, "points": [[0, -1.6, 0.46], [0, 1.6, 0.46]]},
+    {"id": "mint", "radius": 0.24, "half_height": 0.44, "lane_x": [0, 0.6], "points": [[0, 1.6, 0.46], [0, -1.6, 0.46]]}
+  ],
+  "joint_limits": [{"armature": "DemoRig", "bone": "Bone", "axis": "X", "min_deg": 0, "max_deg": 100}],
+  "render": {"fps": 12, "width": 180, "height": 320, "frames": 8}
+}

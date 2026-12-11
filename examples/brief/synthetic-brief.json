@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "Synthetic signal demo",
+  "prompt": "Export a 480 by 320 canvas.\nKeep the signal visible.\nDo not add an editorial title.\nAvoid repeated and promotional text.",
+  "rules": [
+    {"id":"canvas-width","type":"media","clause":"480 by 320","metric":"width","equals":480},
+    {"id":"canvas-height","type":"media","clause":"480 by 320","metric":"height","equals":320},
+    {"id":"signal","type":"fact","clause":"Keep the signal visible","fact":"signal.visible","equals":true},
+    {"id":"title","type":"absence","clause":"Do not add an editorial title","fact":"overlay.visible","equals":true,"sources":["renderer","reviewer","ocr"]},
+    {"id":"text","type":"text_quality","clause":"Avoid repeated and promotional text","fact":"overlay.text","banned_phrases":["next level"],"max_repeats":1,"sources":["renderer","reviewer","ocr"]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "sample_fps": 8,
+  "analysis_width": 320,
+  "rules": [
+    {"id": "master-format", "type": "format", "aspect": "16:9", "duration": 6, "tolerance": 0.05, "audio": false},
+    {"id": "left-subject-should-move", "type": "motion", "region": [0.055, 0.30, 0.32, 0.52], "start": 0, "end": 6, "threshold": 0.013, "min_duration": 1.2},
+    {"id": "camera-should-hold", "type": "camera", "region": [0.47, 0.06, 0.46, 0.33], "start": 0, "end": 6, "max_shift_px": 3}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "check_loop": {"max_ratio": 2.5,"max_seam_delta": 0.03},
+  "cadence": {"min_frames": 12,"max_hold_s": 0.22,"infinite_loop": true}
+}

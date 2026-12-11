@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "duration": 5,
+  "profile": {
+    "require_layout": true,
+    "require_contrast": true,
+    "max_chars_line": 20
+  },
+  "glossary": {
+    "Rokket": "Roket"
+  },
+  "banned_phrases": [
+    "next level"
+  ],
+  "protected_terms": [
+    "Atlas"
+  ],
+  "cues": [
+    {
+      "id": "title",
+      "kind": "subtitle",
+      "start": 0,
+      "end": 2,
+      "text": "Roket 2042",
+      "expected": "Roket 2042",
+      "box": [
+        0.1,
+        0.75,
+        0.8,
+        0.1
+      ],
+      "foreground": "#FFFFFF",
+      "background": "#232323"
+    },
+    {
+      "id": "second",
+      "kind": "subtitle",
+      "start": 2.1,
+      "end": 4.8,
+      "text": "Atlas ile devam",
+      "box": [
+        0.1,
+        0.73,
+        0.8,
+        0.1
+      ],
+      "foreground": "#FFFFFF",
+      "background": "#212121"
+    }
+  ]
+}

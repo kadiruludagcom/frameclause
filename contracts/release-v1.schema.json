@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameClause release manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "exports": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "required": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"
+          },
+          "scope": {
+            "enum": [
+              "visual",
+              "audio",
+              "rig",
+              "performance",
+              "brief",
+              "text",
+              "anatomy",
+              "contact",
+              "reference",
+              "world"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "asset",
+          "scope",
+          "rule"
+        ]
+      }
+    },
+    "quality": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"
+          },
+          "master": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "candidate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "contract": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "master",
+          "candidate",
+          "contract"
+        ]
+      }
+    },
+    "production": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "version",
+    "project",
+    "exports",
+    "required"
+  ]
+}

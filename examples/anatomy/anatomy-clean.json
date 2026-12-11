@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "units": "m",
+  "up_axis": "z",
+  "samples": [
+    {
+      "time": 0.0,
+      "joints": {
+        "shoulder_l": [
+          0,
+          0,
+          0
+        ],
+        "elbow_l": [
+          1,
+          0,
+          0
+        ],
+        "wrist_l": [
+          1,
+          1,
+          0
+        ],
+        "shoulder_r": [
+          0,
+          -2,
+          0
+        ],
+        "elbow_r": [
+          0.8,
+          -2,
+          0
+        ],
+        "normal_root": [
+          0,
+          0,
+          0
+        ],
+        "normal_tip": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "time": 0.1,
+      "joints": {
+        "shoulder_l": [
+          0,
+          0,
+          0
+        ],
+        "elbow_l": [
+          1,
+          0,
+          0
+        ],
+        "wrist_l": [
+          1,
+          1,
+          0
+        ],
+        "shoulder_r": [
+          0,
+          -2,
+          0
+        ],
+        "elbow_r": [
+          0.8,
+          -2,
+          0
+        ],
+        "normal_root": [
+          0,
+          0,
+          0
+        ],
+        "normal_tip": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "time": 0.2,
+      "joints": {
+        "shoulder_l": [
+          0,
+          0,
+          0
+        ],
+        "elbow_l": [
+          1,
+          0,
+          0
+        ],
+        "wrist_l": [
+          1,
+          1,
+          0
+        ],
+        "shoulder_r": [
+          0,
+          -2,
+          0
+        ],
+        "elbow_r": [
+          0.8,
+          -2,
+          0
+        ],
+        "normal_root": [
+          0,
+          0,
+          0
+        ],
+        "normal_tip": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "time": 0.3,
+      "joints": {
+        "shoulder_l": [
+          0,
+          0,
+          0
+        ],
+        "elbow_l": [
+          1,
+          0,
+          0
+        ],
+        "wrist_l": [
+          1,
+          1,
+          0
+        ],
+        "shoulder_r": [
+          0,
+          -2,
+          0
+        ],
+        "elbow_r": [
+          0.8,
+          -2,
+          0
+        ],
+        "normal_root": [
+          0,
+          0,
+          0
+        ],
+        "normal_tip": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "time": 0.4,
+      "joints": {
+        "shoulder_l": [
+          0,
+          0,
+          0
+        ],
+        "elbow_l": [
+          1,
+          0,
+          0
+        ],
+        "wrist_l": [
+          1,
+          1,
+          0
+        ],
+        "shoulder_r": [
+          0,
+          -2,
+          0
+        ],
+        "elbow_r": [
+          0.8,
+          -2,
+          0
+        ],
+        "normal_root": [
+          0,
+          0,
+          0
+        ],
+        "normal_tip": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "side-match",
+      "type": "bilateral_symmetry",
+      "left": [
+        "shoulder_l",
+        "elbow_l"
+      ],
+      "right": [
+        "shoulder_r",
+        "elbow_r"
+      ],
+      "rest_ratio": 1.25,
+      "max_deviation_ratio": 0.05
+    },
+    {
+      "id": "forearm-proportion",
+      "type": "segment_proportion",
+      "joints": [
+        "shoulder_l",
+        "elbow_l",
+        "wrist_l"
+      ],
+      "rest_ratio": 1,
+      "max_deviation_ratio": 0.04
+    },
+    {
+      "id": "elbow-orientation",
+      "type": "signed_bend",
+      "joints": [
+        "shoulder_l",
+        "elbow_l",
+        "wrist_l"
+      ],
+      "normal": [
+        "normal_root",
+        "normal_tip"
+      ],
+      "min_deg": 0,
+      "max_deg": 110
+    }
+  ]
+}

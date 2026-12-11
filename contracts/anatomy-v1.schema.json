@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authored anatomy trace",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "units": {
+      "const": "m"
+    },
+    "up_axis": {
+      "enum": [
+        "y",
+        "z"
+      ]
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "time": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 14401
+          },
+          "joints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "required": [
+          "time",
+          "joints"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 10000
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "bilateral_symmetry"
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "left": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "right": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "rest_ratio": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1000
+              },
+              "max_deviation_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "left",
+              "right",
+              "rest_ratio",
+              "max_deviation_ratio"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "segment_proportion"
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "joints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rest_ratio": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1000
+              },
+              "max_deviation_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "joints",
+              "rest_ratio",
+              "max_deviation_ratio"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "signed_bend"
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14401
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "joints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "normal": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "min_deg": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "max_deg": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "joints",
+              "normal",
+              "min_deg",
+              "max_deg"
+            ]
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "version",
+    "units",
+    "up_axis",
+    "samples",
+    "rules"
+  ]
+}

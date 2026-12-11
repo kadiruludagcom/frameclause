@@ -1,0 +1,26 @@
+[
+  {
+    "id": "foot-contact",
+    "type": "foot_slide",
+    "joint": "foot_l",
+    "start": 0,
+    "end": 2,
+    "max_drift_m": 0.03,
+    "max_speed_mps": 0.6
+  },
+  {
+    "id": "foot-floor",
+    "type": "floor_penetration",
+    "joint": "foot_l",
+    "floor_m": 0,
+    "max_depth_m": 0.015
+  },
+  {
+    "id": "shin-length",
+    "type": "bone_length",
+    "joint": "knee_l",
+    "other_joint": "foot_l",
+    "rest_m": 0.45,
+    "max_deviation_ratio": 0.08
+  }
+]

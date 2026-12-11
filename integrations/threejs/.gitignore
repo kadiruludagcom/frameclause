@@ -1,0 +1,13 @@
+node_modules/
+freeze/
+move/
+frozen/
+moving/
+comparison/
+verified/
+rig-freeze/
+rig-move/
+drifting/
+planted/
+visible-rig-*/
+leg-*/

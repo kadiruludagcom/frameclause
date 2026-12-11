@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameClause project manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"
+          },
+          "media": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "contract": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "shot_list": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "rig": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "audio": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "stream": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0.02,
+                "maximum": 86400
+              },
+              "max_peak_dbfs": {
+                "type": "number",
+                "minimum": -120,
+                "maximum": 0
+              },
+              "min_rms_dbfs": {
+                "type": "number",
+                "minimum": -120,
+                "maximum": 0
+              },
+              "silence": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "threshold_dbfs": {
+                    "type": "number",
+                    "minimum": -120,
+                    "maximum": 0
+                  },
+                  "min_duration_s": {
+                    "type": "number",
+                    "minimum": 0.02,
+                    "maximum": 120
+                  }
+                }
+              },
+              "near_clip": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "threshold_dbfs": {
+                    "type": "number",
+                    "minimum": -120,
+                    "maximum": 0
+                  },
+                  "min_samples": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 48000
+                  }
+                }
+              }
+            },
+            "minProperties": 1
+          },
+          "sequence_fps": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "performance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "brief_trace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "anatomy": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "contact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "world": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "contract"
+            ]
+          },
+          {
+            "required": [
+              "shot_list"
+            ]
+          },
+          {
+            "required": [
+              "rig"
+            ]
+          },
+          {
+            "required": [
+              "audio"
+            ]
+          },
+          {
+            "required": [
+              "performance"
+            ]
+          },
+          {
+            "required": [
+              "brief"
+            ]
+          },
+          {
+            "required": [
+              "text"
+            ]
+          },
+          {
+            "required": [
+              "anatomy"
+            ]
+          },
+          {
+            "required": [
+              "contact"
+            ]
+          },
+          {
+            "required": [
+              "reference"
+            ]
+          },
+          {
+            "required": [
+              "world"
+            ]
+          }
+        ],
+        "not": {
+          "required": [
+            "contract",
+            "shot_list"
+          ]
+        },
+        "dependentRequired": {
+          "contract": [
+            "media"
+          ],
+          "shot_list": [
+            "media"
+          ],
+          "audio": [
+            "media"
+          ],
+          "sequence_fps": [
+            "media"
+          ],
+          "brief": [
+            "media"
+          ],
+          "brief_trace": [
+            "brief"
+          ],
+          "reference": [
+            "media"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "assets"
+  ]
+}

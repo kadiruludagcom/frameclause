@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Three.js FrameClause foot contact</title>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#111928}</style>
+<script type="module">
+import * as THREE from 'three';
+import { projectedBounds } from '../projected-bounds.mjs';
+import { collectJointPositions } from '../rig-telemetry.mjs';
+
+const render = new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+render.setPixelRatio(1);
+render.setSize(480,320);
+document.body.appendChild(render.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#111928');
+const camera=new THREE.OrthographicCamera(-1.45,1.45,1.12,-.82,.1,25);
+camera.position.set(0,.53,7);
+camera.lookAt(0,.53,0);
+const group=new THREE.Group();scene.add(group);
+const make=(geo,color,parent=scene)=>{
+  const o=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color}));parent.add(o);return o;
+};
+for(let x=-1.42;x<1.45;x+=.10){
+  const m=make(new THREE.BoxGeometry(.008,.28,.02),'#365361');
+  m.position.set(x,-.15,-.20);
+}
+const floor=make(new THREE.BoxGeometry(2.9,.014,.04),'#8ebca9');floor.position.set(0,-.01,-.18);
+const rail=make(new THREE.BoxGeometry(2.9,.28,.02),'#1e3949');rail.position.set(0,-.156,-.24);
+const hipMark=make(new THREE.SphereGeometry(.071,24,16),'#f9c578',group);
+const kneeMark=make(new THREE.SphereGeometry(.053,24,16),'#f8bb69',group);
+const footMark=make(new THREE.SphereGeometry(.035,24,16),'#bbf4ca',group);
+const upper=make(new THREE.CylinderGeometry(.052,.039,1,24),'#b76a40',group);
+const lower=make(new THREE.CylinderGeometry(.038,.029,1,24),'#cc884d',group);
+const boot=make(new THREE.BoxGeometry(.20,.064,.09),'#e68b4b',group);
+const pelvis=new THREE.Bone(), knee_l=new THREE.Bone(), foot_l=new THREE.Bone();
+group.add(pelvis);pelvis.add(knee_l);knee_l.add(foot_l);
+const frozen=new URLSearchParams(location.search).get('variant')==='freeze';
+const base=.45;
+function placeBone(mesh,a,b){
+  const delta=b.clone().sub(a);
+  mesh.position.copy(a).addScaledVector(delta,.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.clone().normalize());
+  mesh.scale.y=delta.length();
+}
+globalThis.frameClauseRender = t=>{
+  const x=frozen?.32*t-.48:-.48;
+  const f=new THREE.Vector3(x,0,0);
+  const h=new THREE.Vector3(x-.14+.075*Math.sin(t*3),.818-.088*Math.sin(t*3)**2,0);
+  // Two linked 0.45 m segments using an analytical knee position in the XY plane.
+  const dh=h.clone().sub(f);
+  const axis=dh.clone().normalize();
+  const bend=Math.sqrt(Math.max(0,base*base-.25*dh.lengthSq()));
+  const k=f.clone().addScaledVector(dh,.5).addScaledVector(new THREE.Vector3(axis.y,-axis.x,0),bend);
+  pelvis.position.copy(h);knee_l.position.copy(k).sub(h);foot_l.position.copy(f).sub(k);
+  hipMark.position.copy(h);kneeMark.position.copy(k);footMark.position.copy(f).z=.10;
+  placeBone(upper,h,k);placeBone(lower,k,f);
+  boot.position.set(x+.057,.034,.008);
+  render.render(scene,camera);
+  return {png:render.domElement.toDataURL('image/png'),
+          regions:{leg:projectedBounds(group,camera)},
+          joints:collectJointPositions({pelvis,knee_l,foot_l})};
+};
+</script>

@@ -1,0 +1,4 @@
+{"version":1,"sample_fps":12,"analysis_width":720,"regions":[
+ {"id":"picture","start":0.25,"end":12.75,"min_ssim":0.94,"min_psnr_db":30,"min_detail_ratio":0.78,"max_detail_ratio":1.20,"max_temporal_residual":0.030,"max_bad_fraction":0.12},
+ {"id":"rail-and-cab","start":4.75,"end":8.0,"region":[0.08,0.30,0.76,0.58],"min_ssim":0.94,"min_detail_ratio":0.78,"max_temporal_residual":0.030,"max_bad_fraction":0.12}
+]}

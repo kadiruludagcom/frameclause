@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameClause reference checks v1",
+  "type": "object",
+  "required": ["version", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {"$ref": "#/$defs/check"}
+    }
+  },
+  "$defs": {
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "region": {
+      "type": "array",
+      "description": "Normalized [x, y, width, height]. The application also checks that x + width and y + height fit the frame.",
+      "prefixItems": [
+        {"$ref": "#/$defs/unit"},
+        {"$ref": "#/$defs/unit"},
+        {"type": "number", "minimum": 0.03, "maximum": 1},
+        {"type": "number", "minimum": 0.03, "maximum": 1}
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "at_s", "reference", "limits"],
+      "dependentRequired": {
+        "media_region": ["reference_region"],
+        "reference_region": ["media_region"]
+      },
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"},
+        "at_s": {"type": "number", "minimum": 0, "maximum": 14400},
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^[^/][^:\\\\]*\\.(?:[Pp][Nn][Gg]|[Jj][Pp][Ee]?[Gg]|[Ww][Ee][Bb][Pp])$",
+          "description": "Workspace-relative still. Absolute paths, traversal and escaping symlinks are rejected."
+        },
+        "media_region": {"$ref": "#/$defs/region"},
+        "reference_region": {"$ref": "#/$defs/region"},
+        "max_offset_s": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.15},
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "max_rgb_mae": {"$ref": "#/$defs/unit"},
+            "max_layout_mae": {"$ref": "#/$defs/unit"},
+            "max_palette_distance": {"$ref": "#/$defs/unit"},
+            "max_edge_mae": {"$ref": "#/$defs/unit"}
+          }
+        }
+      }
+    }
+  }
+}

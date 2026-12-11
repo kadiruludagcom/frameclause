@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameClause renderer rig trace v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "units",
+    "up_axis",
+    "samples",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "units": {
+      "const": "m"
+    },
+    "up_axis": {
+      "enum": [
+        "y",
+        "z"
+      ]
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "required": [
+          "time",
+          "joints"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "time": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "joints": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 128,
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "foot_slide"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "max_drift_m": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 100
+              },
+              "max_speed_mps": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 100
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "floor_penetration"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "floor_m": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "max_depth_m": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint",
+              "other_joint",
+              "rest_m"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "bone_length"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "other_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "rest_m": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1000
+              },
+              "max_deviation_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "ballistic"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "gravity_mps2": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 100
+              },
+              "max_vertical_error_m": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "max_horizontal_error_m": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint",
+              "parent_joint",
+              "child_joint"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "joint_angle"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "parent_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "child_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "min_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 180
+              },
+              "max_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 180
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "joint"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "joint_jump"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "max_step_m": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1000
+              },
+              "max_speed_mps": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 10000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "capsule_overlap"
+              },
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "tip_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "other_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "other_tip_joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "max_gap_s": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 5
+              },
+              "radius_m": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 100
+              },
+              "other_radius_m": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 100
+              },
+              "max_overlap_m": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "joint",
+              "tip_joint",
+              "other_joint",
+              "other_tip_joint",
+              "radius_m",
+              "other_radius_m"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

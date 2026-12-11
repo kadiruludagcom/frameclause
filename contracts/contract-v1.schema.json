@@ -1,0 +1,486 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameClause contract v1",
+  "type": "object",
+  "required": [
+    "version",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "description": "Run frameclause validate for geometry, timeline order, ratio arithmetic and unique rule IDs.",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "sample_fps": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 24
+    },
+    "analysis_width": {
+      "type": "integer",
+      "minimum": 128,
+      "maximum": 768
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "format"
+              },
+              "aspect": {
+                "type": "string",
+                "pattern": "^\\d{1,6}[:/]\\d{1,6}$"
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 14400
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "audio": {
+                "type": "boolean"
+              },
+              "fps": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1000
+              },
+              "fps_tolerance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "aspect"
+                ]
+              },
+              {
+                "required": [
+                  "duration"
+                ]
+              },
+              {
+                "required": [
+                  "audio"
+                ]
+              },
+              {
+                "required": [
+                  "fps"
+                ]
+              },
+              {
+                "required": [
+                  "width"
+                ]
+              },
+              {
+                "required": [
+                  "height"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "tolerance": [
+                "duration"
+              ],
+              "fps_tolerance": [
+                "fps"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "region"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "motion"
+              },
+              "region": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.03,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.03,
+                    "maximum": 1
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14400
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 14400
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 0.5
+              },
+              "min_duration": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 60
+              },
+              "anchor": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "min_confidence": {
+                "type": "number",
+                "minimum": 3,
+                "maximum": 80
+              },
+              "expect": {
+                "enum": [
+                  "move",
+                  "hold"
+                ],
+                "default": "move"
+              }
+            },
+            "dependentRequired": {
+              "min_confidence": [
+                "anchor"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "region"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "camera"
+              },
+              "region": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.03,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.03,
+                    "maximum": 1
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14400
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 14400
+              },
+              "max_shift_px": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 180
+              },
+              "min_confidence": {
+                "type": "number",
+                "minimum": 3,
+                "maximum": 80
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "black"
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14400
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 14400
+              },
+              "min_duration": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 60
+              },
+              "black_level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 96
+              },
+              "min_dark_fraction": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "loop"
+              },
+              "max_seam_delta": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "max_ratio": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "min_step_delta": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "cadence"
+              },
+              "min_frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              "max_hold_s": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 60
+              },
+              "infinite_loop": {
+                "type": "boolean"
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "min_frames"
+                ]
+              },
+              {
+                "required": [
+                  "max_hold_s"
+                ]
+              },
+              {
+                "required": [
+                  "infinite_loop"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "const": "flash"
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14400
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 14400
+              },
+              "region": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "min_delta": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1
+              },
+              "return_delta": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.5
+              },
+              "max_pulse_s": {
+                "type": "number",
+                "minimum": 0.04,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

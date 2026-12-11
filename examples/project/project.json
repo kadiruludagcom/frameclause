@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "opening",
+      "media": "opening.mkv",
+      "shot_list": "shots.json",
+      "rig": "rig.json",
+      "audio": {
+        "required": true,
+        "max_peak_dbfs": -1,
+        "silence": {"threshold_dbfs": -55, "min_duration_s": 0.35},
+        "near_clip": {"threshold_dbfs": -0.15, "min_samples": 8}
+      }
+    },
+    {
+      "id": "teaser-loop",
+      "media": "teaser.gif",
+      "shot_list": "loop-shots.json"
+    }
+  ]
+}

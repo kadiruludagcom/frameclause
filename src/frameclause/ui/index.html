@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameClause Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="identity"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="#c9f297"/><path d="M15 10h-5v5m11-5h5v5m0 6v5h-5m-11-5v5h5" stroke="#1d2920" stroke-width="1.5" fill="none"/><path d="m13.5 18.4 3.2 3.1 6-6.2" stroke="#1d2920" stroke-width="1.8" fill="none"/></svg><div><strong>FrameClause</strong><small>STUDIO  /  0.3</small></div></div>
+<div class="top-right"><span class="loc"><i></i><span data-i="local">Local session</span></span><button id="lang" class="subtle" type="button" aria-label="Language">TR</button><button id="run" class="primary" type="button" data-i="run">Run checks</button></div>
+</header>
+<main>
+<section class="review" aria-label="Video review">
+<div class="head"><div><div class="eyebrow" data-i="review">REVIEW</div><h1 id="name">…</h1><p class="meta" id="meta"></p></div>
+<div class="tabs switch" id="sources" aria-label="Video version"><button type="button" data-source="candidate" class="on" data-i="candidate">Candidate</button><button type="button" data-source="baseline" id="base-btn" data-i="baseline" hidden>Baseline</button></div></div>
+<div class="viewport" id="viewport">
+<div id="picture"><video id="video" playsinline preload="metadata"></video><div id="overlay" aria-hidden="true"><div id="roi"></div><div id="anchor"></div></div></div>
+<div id="video-error" class="empty" hidden data-i="codec">This codec cannot be played here. Analysis is still available.</div>
+</div>
+<div class="transport"><button id="play" class="icon" type="button" title="Play" aria-label="Play">▶</button><code id="clock">00:00.000</code><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Video position"><code id="length">00:00.000</code><button id="mute" class="icon" type="button" title="Mute" aria-label="Mute">♪</button></div>
+<div class="timeline-head"><span data-i="timeline">TIMELINE</span><span id="timeline-info"></span></div>
+<div id="timeline" class="timeline"><div id="cursor"></div></div>
+<div id="scale" class="scale"></div>
+<p id="status" class="live" role="status" aria-live="polite"></p>
+</section>
+<aside class="inspector" aria-label="Analysis inspector">
+<div class="inspector-top"><div class="tabs"><button id="rules-tab" type="button" class="on" data-i="rules">Rules</button><button id="find-tab" type="button" data-i="findings">Findings</button><button id="compare-tab" type="button" data-i="compare" hidden>Compare</button></div><span id="badge" class="badge">0</span></div>
+<section id="rules-panel">
+<div class="section-head"><h2 data-i="contract">Shot contract</h2><button id="add" type="button" class="outline" data-i="addrule">+ Rule</button></div>
+<div id="rule-list" class="rule-list"></div>
+<div id="editor" hidden>
+<div class="section-head formhead"><h3 data-i="edit">Edit rule</h3><button id="remove" type="button" class="textbtn danger" data-i="remove">Remove</button></div>
+<label><span data-i="rulename">Name</span><input id="rid" maxlength="80"></label>
+<label><span data-i="type">Type</span><select id="kind"><option value="motion" data-i="motion">Expected movement</option><option value="camera" data-i="camera">Camera drift</option><option value="format" data-i="format">Delivery format</option></select></label>
+<div id="region-fields">
+<div class="mini paired"><button class="outline" type="button" id="draw" data-i="draw">Select region</button><button class="outline" type="button" id="draw-anchor" data-i="drawanchor">Select anchor</button></div>
+<div id="coords" class="coordinates"><label>X<input id="rx" type="number" min="0" max="1" step=".01"></label><label>Y<input id="ry" type="number" min="0" max="1" step=".01"></label><label>W<input id="rw" type="number" min=".03" max="1" step=".01"></label><label>H<input id="rh" type="number" min=".03" max="1" step=".01"></label></div>
+<div class="paired"><label><span data-i="start">Start (s)</span><input id="start" type="number" min="0" step=".01"></label><label><span data-i="end">End (s)</span><input id="end" type="number" min=".01" step=".01"></label></div>
+<div class="mini paired"><button class="textbtn" type="button" id="set-start" data-i="setstart">Set from playhead</button><button class="textbtn" type="button" id="set-end" data-i="setend">Set from playhead</button></div>
+<div id="motion-fields" class="paired"><label><span data-i="threshold">Motion threshold</span><input id="threshold" type="number" min=".001" max=".5" step=".001"></label><label><span data-i="minimum">Freeze (s)</span><input id="minimum" type="number" min=".25" step=".1"></label></div>
+<div id="camera-fields" hidden><label><span data-i="drift">Allowed drift (px)</span><input id="drift" type="number" min=".5" step=".5"></label></div>
+<div id="anchor-state" class="meta" hidden><span data-i="anchoron">Camera anchor set</span><button type="button" class="textbtn" id="clear-anchor" data-i="clear">Clear</button></div>
+</div>
+<div id="format-fields" hidden>
+<div class="paired"><label><span data-i="aspect">Aspect ratio</span><input id="aspect" placeholder="9:16"></label><label><span data-i="duration">Duration (s)</span><input id="duration" type="number" min=".01" step=".01"></label></div>
+<div class="paired"><label><span data-i="tolerance">Tolerance (s)</span><input id="tolerance" type="number" min="0" step=".01"></label><label><span data-i="audio">Audio</span><select id="audio"><option value="" data-i="any">Any</option><option value="true" data-i="required">Required</option><option value="false" data-i="noaudio">None</option></select></label></div>
+</div>
+</div>
+<div class="io"><label class="file-button" for="import" data-i="import">Import JSON</label><input id="import" type="file" accept=".json,application/json" hidden><button class="textbtn" id="export" type="button" data-i="export">Export contract</button></div>
+</section>
+<section id="find-panel" hidden><div class="section-head"><h2 data-i="findings">Findings</h2><button id="download" type="button" class="outline" data-i="report">Report JSON</button></div><div id="finding-list"></div></section>
+<section id="compare-panel" hidden><div class="section-head"><h2 data-i="changes">Revision changes</h2></div><div id="comparison-list"></div></section>
+</aside>
+</main>
+</body>
+</html>

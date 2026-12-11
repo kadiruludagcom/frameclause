@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "project": "project.json",
+  "exports": ["final.mp4"],
+  "required": [
+    {"asset": "shot", "scope": "visual", "rule": "delivery"},
+    {"asset": "shot", "scope": "audio", "rule": "silence"}
+  ],
+  "quality": [
+    {"id": "master-fidelity", "master": "master.mp4", "candidate": "final.mp4", "contract": "quality.json"}
+  ]
+}

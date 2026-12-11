@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Three.js FrameClause sample</title>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#131b25;color:#fff}</style>
+<script type="module">
+import * as THREE from 'three';
+import { projectedBounds } from '../projected-bounds.mjs';
+import { collectJointPositions } from '../rig-telemetry.mjs';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#111928');
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(480, 320);
+document.body.appendChild(renderer.domElement);
+const camera = new THREE.OrthographicCamera(-4.5, 4.5, 3, -3, .1, 50);
+camera.position.set(0, 0, 14);
+camera.lookAt(0, 0, 0);
+
+function mesh(geometry, color, x=0, y=0, z=0) {
+  const obj = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({color}));
+  obj.position.set(x,y,z);
+  scene.add(obj);
+  return obj;
+}
+for (let i=-8;i<=8;i++) {
+  mesh(new THREE.BoxGeometry(.015, 5.6, .02), '#23374f', i*.51, 0, -.4);
+  if (i <6 && i >-6) mesh(new THREE.BoxGeometry(8.6, .015, .02), '#23374f', 0, i*.47, -.4);
+}
+mesh(new THREE.BoxGeometry(7.7,.055,.03), '#57858a', 0, .09);
+const courier = new THREE.Group();
+scene.add(courier);
+const shell = new THREE.Mesh(new THREE.BoxGeometry(1.05, .65, .4), new THREE.MeshBasicMaterial({color:'#fda13c'}));
+courier.add(shell);
+const inset = new THREE.Mesh(new THREE.BoxGeometry(.64, .20, .05), new THREE.MeshBasicMaterial({color:'#fff0bf'}));
+inset.position.set(-.07,.08,.26);
+courier.add(inset);
+const blink = mesh(new THREE.RingGeometry(.32,.49,4), '#62ddca', 0, -1.49);
+// Independent sample rig for telemetry export; it does not change the rendered graphic.
+const pelvis = new THREE.Bone(), knee = new THREE.Bone(), foot = new THREE.Bone();
+scene.add(pelvis); pelvis.add(knee); knee.add(foot);
+pelvis.position.set(0, .90, 0); knee.position.y=-.45; foot.position.y=-.45;
+const isFrozen = new URLSearchParams(location.search).get('variant') === 'freeze';
+
+// All state derived from presentation time; no requestAnimationFrame/input required.
+globalThis.frameClauseRender = (t) => {
+  const u = isFrozen ? .3 : t;
+  courier.position.set(-1.68 + u*.9, .70 + .10*Math.sin(4*u), .14);
+  courier.rotation.y=.44 + Math.sin(2.9*u)*.36;
+  blink.position.x=2.1*Math.sin(2.8*t);
+  blink.rotation.z=2.5*t;
+  // Pin feet by default; the freeze fixture also slides the planted chain for the rig check.
+  pelvis.position.x = isFrozen ? .32*t : 0;
+  renderer.render(scene,camera);
+  return {
+    png: renderer.domElement.toDataURL('image/png'),
+    regions: {courier: projectedBounds(courier,camera), signal: projectedBounds(blink,camera)},
+    joints: collectJointPositions({pelvis, knee_l:knee, foot_l:foot})
+  };
+};
+</script>

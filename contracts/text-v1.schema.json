@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Caption and overlay text trace",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 14400
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "kind": {
+            "enum": [
+              "subtitle",
+              "overlay",
+              "spoken"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 14401
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 14401
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "track": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "foreground": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "background": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end",
+          "text"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_cps": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 80
+        },
+        "max_chars_line": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 150
+        },
+        "max_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "min_seconds": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "safe_margin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.45
+        },
+        "min_contrast": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 21
+        },
+        "require_layout": {
+          "type": "boolean"
+        },
+        "require_contrast": {
+          "type": "boolean"
+        },
+        "max_overlap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "maxProperties": 80,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "banned_phrases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "minItems": 0,
+      "maxItems": 80
+    },
+    "protected_terms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "minItems": 0,
+      "maxItems": 80
+    }
+  },
+  "required": [
+    "version",
+    "duration",
+    "cues"
+  ]
+}
