@@ -10,7 +10,7 @@
   <a href="#quickstart">Quickstart</a> · <a href="#use-with-an-agent">Agent setup</a> ·
   <a href="#what-we-tested">Test results</a> · <a href="README.tr.md">Türkçe</a>
 </p>
-<p align="center"><a href="docs/release.md">1.0 RC7</a> · <a href="LICENSE">MIT</a> · No API key required</p>
+<p align="center"><a href="docs/release.md">1.0 RC8</a> · <a href="LICENSE">MIT</a> · No API key required</p>
 
 ## Before and after: İstiklal, 2008
 
@@ -28,7 +28,7 @@ FrameClause measured a clearance risk between two people in the scene data. It m
 | :--- | :--- | :--- | :--- |
 | Find the shot and time range that broke a rule. | Fix delivery format or audio peaks directly, or repair supported Blender scene data. | Rerun the same rules against the new render. | Keep the evidence; flag anything you couldn’t measure. |
 
-Check motion, on-screen text, reference crops and audio. With renderer data, also check joint limits, object clearance and paths. [Full manual](docs/manual.md) · [World and audio rules](docs/world.md) · [Blender production guide](docs/produce.md)
+Check motion, on-screen text, reference crops and audio. With renderer data, also check joint limits, object clearance and paths. [Full manual](docs/manual.md) · [World and audio rules](docs/world.md) · [Blender production guide](docs/produce.md) · [Surface detail](docs/surface-detail.md)
 
 ## Quickstart
 
@@ -77,7 +77,7 @@ Use the CLI or [connect the local MCP server](docs/agent-quickstart.md). Full Bl
 | Frozen subject | Detected in the draft; the revision passed the same check. |
 | Blender repair | Corrected a 13 cm cart offset and a 12° door-hinge error. |
 | Soundtrack | Both the input WAV and the encoded MP4 passed their configured audio checks. |
-| Test suite | 114 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
+| Test suite | 116 tests passed on Linux from the installed wheel. Windows and macOS are not yet verified. |
 
 [Reproduce the results](docs/verification-rc6.md)
 

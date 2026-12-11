@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0rc8
+
+- Apply bounded, procedural Blender surface detail to explicit material slots with a separate verified scene.
+
 ## 1.0.0rc7
 
 - Fit an existing local video to a target canvas without cropping, optionally reduce audio sample peaks, and verify the encoded MP4 without Blender.

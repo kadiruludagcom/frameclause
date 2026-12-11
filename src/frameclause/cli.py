@@ -173,8 +173,19 @@ def main(argv: list[str] | None=None) -> int:
     prod=sub.add_parser("production-check",help="Run a vertical shot production gate with fresh project evidence.")
     prod.add_argument("plan",type=Path);prod.add_argument("--project",type=Path,required=True)
     prod.add_argument("--root",type=Path);prod.add_argument("--out",type=Path,required=True);prod.add_argument("--json",action="store_true")
+    material=sub.add_parser("surface-detail",help="Add bounded procedural detail to explicit Blender material slots.")
+    material.add_argument("scene",type=Path)
+    material.add_argument("--plan",type=Path,required=True)
+    material.add_argument("--out",type=Path,required=True)
+    material.add_argument("--dry-run",action="store_true")
+    material.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
+        if args.command=="surface-detail":
+            from .surface import surface_detail
+            result=surface_detail(args.scene,args.plan,args.out,dry=args.dry_run)
+            print(json.dumps(result,allow_nan=False) if args.json else f"Decision: {result['decision']}; output: {args.out}")
+            return result["exit_code"]
         if args.command in {"doctor","repair-media","visual-review","quickstart"}:
             if args.command=="doctor":
                 from .doctor import doctor
